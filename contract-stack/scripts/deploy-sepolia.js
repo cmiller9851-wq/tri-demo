@@ -2,7 +2,8 @@
 // Signers: config/sepolia-signers.json (Cory-selected 2-of-3 EOAs, verified 2026-12-19).
 // Deployer key: supplied only via DEPLOYER_PRIVATE_KEY env at run time in Cory's
 // terminal / secure entry. Never stored in repo, never in chat.
-// Cap: GLX_MAX_SUPPLY_ETHER env, non-zero required. Decimals fixed 18 (code default).
+// Cap: config maxSupplyGLX = 10,000,000 GLX-USD (Cory, 2026-12-19);
+// GLX_MAX_SUPPLY_ETHER env may override. Decimals fixed 18 (code default).
 const { ethers, network } = require("hardhat");
 const cfg = require("../config/sepolia-signers.json");
 
@@ -10,8 +11,10 @@ async function main() {
   if (network.name !== "sepolia") throw new Error("refusing network " + network.name + ": Sepolia only");
   const chainId = Number((await ethers.provider.getNetwork()).chainId);
   if (chainId !== 11155111) throw new Error("refusing chainId " + chainId);
-  const cap = process.env.GLX_MAX_SUPPLY_ETHER;
+  const cap = process.env.GLX_MAX_SUPPLY_ETHER || cfg.maxSupplyGLX;
   if (!cap || Number(cap) <= 0) throw new Error("GLX_MAX_SUPPLY_ETHER non-zero required");
+  if (ethers.parseEther(String(cap)).toString() !== cfg.maxSupplyBaseUnits && !process.env.GLX_MAX_SUPPLY_ETHER)
+    throw new Error("config cap base-units mismatch");
   const signers = cfg.signers.map(s => ethers.getAddress(s.address.toLowerCase()));
   if (new Set(signers).size !== 3) throw new Error("signers must be 3 unique");
   for (const a of signers) {
