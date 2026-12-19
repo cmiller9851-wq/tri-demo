@@ -1,0 +1,44 @@
+{
+  "network": "sepolia",
+  "chainId": 11155111,
+  "threshold": 2,
+  "decimals": 18,
+  "signers": [
+    {
+      "label": "cmiller.cb.id",
+      "address": "0xeEBdcafB98ca78cD90C78260E8f84ad57176a430"
+    },
+    {
+      "label": "supremecory.blockchain",
+      "address": "0x48737E22C4B87a904C770C757A93d5fDEb927A0D"
+    },
+    {
+      "label": "Coinbase Wallet verified",
+      "address": "0xd7530EA5E72A2f7c5a54ab54F2F0f5b38b38E972"
+    }
+  ],
+  "alternateSigner": {
+    "label": "swervincurvin.cb.id",
+    "address": "0xd65691c4255963be892b21F4dBba1aE9Ac3ca068"
+  },
+  "excluded": [
+    {
+      "label": "swervincurvin.base.eth",
+      "address": "0x421949B526e7e215a64E88E6F4cEE6ABd10a2500",
+      "reason": "CoinbaseSmartWallet proxy (61-byte code on Ethereum/Base), no code on Sepolia; will not sign standard EOA multisig approvals on Sepolia despite 0.05 Sepolia ETH"
+    }
+  ],
+  "verifiedOnChain": "2026-12-19",
+  "verification": {
+    "cmiller.cb.id": "EOA (code 0x Ethereum/Sepolia/Base/Polygon), Ethereum nonce 5, 0.00462293 ETH mainnet, 0 Sepolia ETH",
+    "supremecory.blockchain": "EOA (code 0x Ethereum/Sepolia/Base/Polygon), nonce 0, 0 ETH mainnet/Sepolia",
+    "Coinbase Wallet verified": "EOA (code 0x Ethereum/Sepolia/Base/Polygon), nonce 0, 0 ETH mainnet/Sepolia",
+    "swervincurvin.cb.id_alt": "EOA, nonce 0, 0 Sepolia ETH",
+    "swervincurvin.base.eth_excluded": "61-byte proxy code Ethereum/Base, code 0x Sepolia, 0.05 Sepolia ETH"
+  },
+  "faucetTopUpNeeded": true,
+  "notes": "All three selected EOAs have 0 Sepolia ETH. Faucet top-up required on whichever submit transactions (deployer + at least 2 confirming signers). No keys stored; deployer key via secure entry / Cory terminal only.",
+  "maxSupplyGLX": "10000000",
+  "maxSupplyBaseUnits": "10000000000000000000000000",
+  "capSet": "2026-12-19 by Cory: 10,000,000 GLX-USD at 18 decimals; multisig owner can raise/lower/remove on-chain later"
+}

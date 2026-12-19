@@ -2,7 +2,7 @@
   "name": "tri-demo-glx-usd",
   "version": "1.0.0",
   "private": true,
-  "description": "Reproducible local build and test tooling for GLX_USD_Token.sol (GlobalLink Settlement Unit, GLX-USD). Local Hardhat network only; no deployment scripts.",
+  "description": "Reproducible local build and test tooling for GLX_USD_Token.sol (GlobalLink Settlement Unit, GLX-USD), plus a Sepolia-only deployment script. No mainnet network is configured.",
   "license": "CC-BY-4.0",
   "engines": {
     "node": ">=18"
@@ -10,7 +10,8 @@
   "scripts": {
     "compile": "hardhat compile",
     "test": "hardhat test",
-    "check:spans": "node scripts/check-no-span-tokens.js"
+    "check:spans": "node scripts/check-no-span-tokens.js",
+    "deploy:sepolia": "hardhat run scripts/deploy-sepolia.js --network sepolia"
   },
   "devDependencies": {
     "@nomicfoundation/hardhat-toolbox": "5.0.0",

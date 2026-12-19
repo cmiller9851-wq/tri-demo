@@ -1,6 +1,6 @@
 # GLX-USD local build and tests
 
-Local-only tooling for `GLX_USD_Token.sol` (GlobalLink Settlement Unit, `GLX-USD`). Nothing here deploys to a public network or testnet, and there is no deployment script.
+Local build/test tooling for `GLX_USD_Token.sol` (GlobalLink Settlement Unit, `GLX-USD`), plus a Sepolia-only (testnet) deployment setup described in `GLX_SEPOLIA_DEPLOY.md`. No mainnet network is configured, and nothing in this repository has been deployed to a public network.
 
 ## Pinned versions
 
@@ -25,6 +25,8 @@ npm run compile
 npm test              # runs on the in-process Hardhat network (chainId 31337)
 ```
 
+Sepolia deployment (testnet only, decisions required first): see `GLX_SEPOLIA_DEPLOY.md`. `npm run deploy:sepolia` refuses every network except Sepolia.
+
 ## Roles and governance boundary
 
 - `centralController` is the only address that can `mint` and `burn`. It stays separate from the OpenZeppelin `owner()`.
@@ -33,3 +35,4 @@ npm test              # runs on the in-process Hardhat network (chainId 31337)
 - The owner can call `pause()` / `unpause()`. While paused, mint, burn, transfers, and transferFrom revert.
 - Supply is uncapped by default (`maxSupply == 0`), matching the original design. The owner may set a non-zero `maxSupply`; it cannot be set below the current total supply, and setting it back to 0 removes the cap.
 - `burn(from, amount)` still burns any holder's balance without an allowance, as in the original design. That centralized controller capability is unchanged.
+- `contracts/GLXController.sol` is the mint/burn controller intended to sit in `centralController`, administered by a multisig (Safe). The Sepolia deploy sequence rotates `centralController` to it and `owner()` to the Safe, leaving the deployer with no power.
