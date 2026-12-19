@@ -14,7 +14,7 @@ Local-only tooling for `GLX_USD_Token.sol` (GlobalLink Settlement Unit, `GLX-USD
 
 Exact dependency versions are locked in `package-lock.json`.
 
-The canonical source stays at the repository root (`GLX_USD_Token.sol`) so `tri-installer.sh`, which moves that root file, keeps working. `contracts/GLX_USD_Token.sol` is a symlink to it so Hardhat can compile it without scanning `node_modules`.
+The canonical source stays at the repository root (`GLX_USD_Token.sol`) so `tri-installer.sh`, which moves that root file, keeps working. `contracts/GLX_USD_Token.sol` is an identical copy of it so Hardhat can compile it without scanning `node_modules`; keep the two files in sync when editing.
 
 ## Commands
 
