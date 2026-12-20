@@ -20,7 +20,7 @@ The canonical source stays at the repository root (`GLX_USD_Token.sol`) so `tri-
 
 ```bash
 npm ci
-npm run check:spans   # fails if Markdown [span_n](start_span)/[span_n](end_span) tokens are present
+npm run check:spans   # fails if Markdown span_n/span_n tokens are present
 npm run compile
 npm test              # runs on the in-process Hardhat network (chainId 31337)
 ```
